@@ -1,6 +1,25 @@
-/* CentralBanksy — light interaction: aesthetic reprice board only */
+/* CentralBanksy — light interaction: nav toggle + aesthetic reprice board */
 
 (function () {
+  var toggle = document.querySelector(".nav-toggle");
+  var menu = document.getElementById("nav-menu");
+  if (toggle && menu) {
+    var setOpen = function (open) {
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.classList.toggle("is-open", open);
+    };
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setOpen(false);
+    });
+  }
+
   var btn = document.getElementById("btn-reprice");
   var policy = document.getElementById("rate-policy");
   var felt = document.getElementById("rate-felt");

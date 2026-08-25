@@ -10,13 +10,25 @@
   <meta property="og:title" content="CentralBanksy">
   <meta property="og:description" content="Unauthorized monetary interventions. Street-level critique of central bank power.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://centralbanksy.dev">
-  <link rel="canonical" href="https://centralbanksy.dev">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='14' font-family='monospace' fill='%23e11d2e'%3ECB%3C/text%3E%3C/svg%3E">
+  <meta property="og:url" content="https://veigapunk.github.io/centralbanksy/">
+  <meta property="og:site_name" content="CentralBanksy">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://veigapunk.github.io/centralbanksy/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CentralBanksy — unauthorized monetary interventions">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CentralBanksy — unauthorized monetary interventions">
+  <meta name="twitter:description" content="Stencil satire on rates, reserves, and the people who set the price of money.">
+  <meta name="twitter:image" content="https://veigapunk.github.io/centralbanksy/assets/og.png">
+  <meta name="twitter:image:alt" content="CentralBanksy — unauthorized monetary interventions">
+  <link rel="canonical" href="https://veigapunk.github.io/centralbanksy/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='14' font-family='monospace' fill='%23ff3344'%3ECB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/JetBrainsMonoNLNerdFontMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/JetBrainsMonoNLNerdFontMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -26,36 +38,43 @@
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav">
-    <a class="nav-brand" href="#top" aria-label="CentralBanksy home">
-      <span class="nav-mark" aria-hidden="true"></span>
-      <span class="nav-word">CentralBanksy</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#works">Works</a>
-      <a href="#manifesto">Manifesto</a>
-      <a href="#rates">Rates</a>
-      <a href="#press">Press</a>
-    </nav>
-    <a class="nav-cta" href="#contact">Contact</a>
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top" aria-label="CentralBanksy home">
+        <span class="nav-mark" aria-hidden="true"></span>
+        <span class="nav-word">CentralBanksy</span>
+      </a>
+      <nav class="nav-links" id="nav-menu" aria-label="Primary">
+        <a href="#works">Works</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#rates">Rates</a>
+        <a href="#press">Press</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Contact</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
   </header>
 
   <main id="main">
     <!-- HERO -->
     <header class="hero" id="top">
-      <p class="hero-kicker" data-reveal style="--d:1">centralbanksy.dev</p>
-      <h1 class="hero-title" data-reveal style="--d:2">
+      <p class="hero-kicker" data-reveal>veigapunk.github.io/centralbanksy</p>
+      <h1 class="hero-title" data-reveal>
         <span>The wall is the</span>
         <span class="hero-title-accent">balance sheet.</span>
       </h1>
-      <p class="hero-lede" data-reveal style="--d:3">
+      <p class="hero-lede" data-reveal>
         Anonymous stencil interventions about the people who set the price of money.
         Not a bank. Not advice. Public art aimed at the black box of monetary power.
       </p>
-      <div class="hero-actions" data-reveal style="--d:4">
+      <div class="hero-actions" data-reveal>
         <a class="btn btn-primary" href="#works">View works</a>
         <a class="btn btn-ghost" href="#manifesto">Read manifesto</a>
       </div>
-      <dl class="hero-stats" data-reveal style="--d:5">
+      <dl class="hero-stats" data-reveal>
         <div>
           <dt>Status</dt>
           <dd>Unauthorized</dd>
@@ -98,7 +117,7 @@
       </div>
 
       <div class="works">
-        <article class="work">
+        <article class="work" aria-label="Work 01: Open Market Rat — a rat in a suit carrying a briefcase">
           <div class="work-art" aria-hidden="true">
             <svg viewBox="0 0 320 220" class="stencil-svg">
               <rect width="320" height="220" fill="#121212"/>
@@ -112,7 +131,7 @@
                 <rect x="188" y="112" width="22" height="8" rx="2"/>
                 <path d="M210 150 Q250 130 268 168" stroke="#f2f2f0" stroke-width="6" fill="none" stroke-linecap="round"/>
               </g>
-              <text x="160" y="48" text-anchor="middle" fill="#e11d2e" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">SERIES 01</text>
+              <text x="160" y="48" text-anchor="middle" fill="#ff3344" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">SERIES 01</text>
             </svg>
           </div>
           <div class="work-body">
@@ -122,7 +141,7 @@
           </div>
         </article>
 
-        <article class="work">
+        <article class="work" aria-label="Work 02: There Is Always Hope (for a Cut) — a balloon shaped like a dollar sign">
           <div class="work-art" aria-hidden="true">
             <svg viewBox="0 0 320 220" class="stencil-svg">
               <rect width="320" height="220" fill="#121212"/>
@@ -131,8 +150,8 @@
                 <path d="M160 40 C120 40 98 72 98 108 C98 148 130 168 160 198 C190 168 222 148 222 108 C222 72 200 40 160 40 Z"/>
                 <path d="M145 88 h30 M160 78 v55 M148 120 h24"/>
               </g>
-              <line x1="160" y1="198" x2="160" y2="210" stroke="#e11d2e" stroke-width="3"/>
-              <text x="160" y="30" text-anchor="middle" fill="#e11d2e" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">SERIES 02</text>
+              <line x1="160" y1="198" x2="160" y2="210" stroke="#ff3344" stroke-width="3"/>
+              <text x="160" y="30" text-anchor="middle" fill="#ff3344" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">SERIES 02</text>
             </svg>
           </div>
           <div class="work-body">
@@ -142,7 +161,7 @@
           </div>
         </article>
 
-        <article class="work">
+        <article class="work" aria-label="Work 03: Girl with Shredded Reserves — a printer shredding money">
           <div class="work-art" aria-hidden="true">
             <svg viewBox="0 0 320 220" class="stencil-svg">
               <rect width="320" height="220" fill="#121212"/>
@@ -153,7 +172,7 @@
                 <rect x="86" y="108" width="100" height="8" fill="#0b0b0b"/>
                 <rect x="130" y="140" width="60" height="36"/>
               </g>
-              <g fill="#e11d2e">
+              <g fill="#ff3344">
                 <rect x="100" y="158" width="8" height="28"/>
                 <rect x="118" y="152" width="8" height="34"/>
                 <rect x="136" y="160" width="8" height="26"/>
@@ -162,7 +181,7 @@
                 <rect x="190" y="162" width="8" height="24"/>
                 <rect x="208" y="154" width="8" height="32"/>
               </g>
-              <text x="160" y="48" text-anchor="middle" fill="#e11d2e" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">SERIES 03</text>
+              <text x="160" y="48" text-anchor="middle" fill="#ff3344" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">SERIES 03</text>
             </svg>
           </div>
           <div class="work-body">
@@ -172,7 +191,7 @@
           </div>
         </article>
 
-        <article class="work">
+        <article class="work" aria-label="Work 04: Flower Thrower (Dot Plot) — a thrower hurling a rate chart">
           <div class="work-art" aria-hidden="true">
             <svg viewBox="0 0 320 220" class="stencil-svg">
               <rect width="320" height="220" fill="#121212"/>
@@ -182,11 +201,11 @@
                 <path d="M95 100 L125 100 L140 170 L80 170 Z"/>
                 <path d="M125 110 L175 95 L180 108 L130 120 Z"/>
               </g>
-              <g fill="none" stroke="#e11d2e" stroke-width="4" stroke-linecap="round">
+              <g fill="none" stroke="#ff3344" stroke-width="4" stroke-linecap="round">
                 <path d="M190 70 L210 90 L230 60 L250 100 L270 55"/>
               </g>
               <text x="160" y="200" text-anchor="middle" fill="#8a8a86" font-family="ui-monospace,monospace" font-size="10" letter-spacing="1">DOT PLOT · 202X</text>
-              <text x="160" y="36" text-anchor="middle" fill="#e11d2e" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">SERIES 04</text>
+              <text x="160" y="36" text-anchor="middle" fill="#ff3344" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">SERIES 04</text>
             </svg>
           </div>
           <div class="work-body">
@@ -312,8 +331,8 @@
         <p class="section-lede">Commissions, walls, and quiet collaborations. No token launches. No rate tips.</p>
       </div>
       <div class="contact-row">
-        <a class="contact-pill" href="mailto:hello@centralbanksy.dev">hello@centralbanksy.dev</a>
-        <a class="contact-pill contact-pill-muted" href="/bingo/">Side project · Shiny_Flakes Bingo</a>
+        <a class="contact-pill" href="https://github.com/VeigaPunk" rel="noopener">github.com/VeigaPunk</a>
+        <a class="contact-pill contact-pill-muted" href="bingo/">Side project · Shiny_Flakes Bingo</a>
       </div>
     </section>
   </main>
@@ -321,7 +340,7 @@
   <footer class="footer">
     <div class="footer-brand">
       <span class="footer-word">CentralBanksy</span>
-      <span class="footer-domain">centralbanksy.dev</span>
+      <span class="footer-domain">veigapunk.github.io/centralbanksy</span>
     </div>
     <p class="footer-legal">
       Independent satire. Not financial advice. Not affiliated with any central bank, government, or the artist known as Banksy.

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://centralbanksy.dev/sitemap.xml
+Sitemap: https://veigapunk.github.io/centralbanksy/sitemap.xml

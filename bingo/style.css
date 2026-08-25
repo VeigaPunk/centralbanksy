@@ -2,21 +2,21 @@
 
 @font-face {
   font-family: "JetBrainsMonoNL NFM";
-  src: url("/assets/fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2") format("woff2");
+  src: url("../assets/fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrainsMonoNL NFM";
-  src: url("/assets/fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2") format("woff2");
+  src: url("../assets/fonts/JetBrainsMonoNLNerdFontMono-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrainsMonoNL NFM";
-  src: url("/assets/fonts/JetBrainsMonoNLNerdFontMono-Bold.woff2") format("woff2");
+  src: url("../assets/fonts/JetBrainsMonoNLNerdFontMono-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -28,7 +28,7 @@
   --panel: #12101f;
   --text: #ece8ff;
   --muted: #9b93b8;
-  --faint: #6a6288;
+  --faint: #8b84a8;
   --line: rgba(236, 232, 255, 0.1);
   --neon: #7c5cff;
   --neon-2: #38e8ff;
@@ -56,10 +56,11 @@ body {
   font-family: var(--sans);
   line-height: 1.5;
   background:
-    radial-gradient(900px 500px at 50% -15%, rgba(124, 92, 255, 0.22), transparent 55%),
-    radial-gradient(700px 420px at 90% 20%, rgba(56, 232, 255, 0.08), transparent 50%),
-    radial-gradient(600px 400px at 10% 80%, rgba(255, 77, 141, 0.07), transparent 45%),
+    radial-gradient(min(120vw, 1400px) min(60vh, 620px) at 50% -15%, rgba(124, 92, 255, 0.22), transparent 55%),
+    radial-gradient(min(80vw, 1000px) min(50vh, 520px) at 90% 20%, rgba(56, 232, 255, 0.08), transparent 50%),
+    radial-gradient(min(70vw, 900px) min(45vh, 480px) at 10% 80%, rgba(255, 77, 141, 0.07), transparent 45%),
     var(--bg);
+  background-attachment: fixed;
 }
 
 .noise {
@@ -93,10 +94,49 @@ button:not(:disabled),
 .page {
   position: relative;
   z-index: 1;
-  width: min(720px, 100%);
+  width: min(860px, 100%);
   margin: 0 auto;
-  padding: 2.1rem 1.1rem 3.5rem;
+  padding: 1.1rem 1.1rem 3.5rem;
 }
+
+.site-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.2rem 0.9rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.site-bar a { text-decoration: none; }
+.site-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.site-bar-mark {
+  width: 12px;
+  height: 12px;
+  background: #e11d2e;
+  border-radius: 2px;
+  box-shadow: 2px 2px 0 rgba(236, 232, 255, 0.18);
+}
+.site-bar-word {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.site-bar-back {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 150ms ease;
+}
+.site-bar-back:hover { color: var(--text); }
 
 .top { text-align: center; margin-bottom: 1.25rem; }
 
@@ -195,7 +235,7 @@ button:not(:disabled),
 .card-wrap { display: flex; justify-content: center; }
 
 .card {
-  width: min(100%, 560px);
+  width: min(100%, 620px);
   background:
     linear-gradient(180deg, rgba(124, 92, 255, 0.12), transparent 40%),
     var(--paper);
@@ -254,7 +294,7 @@ button:not(:disabled),
   justify-content: center;
   text-align: center;
   font-family: var(--mono);
-  font-size: clamp(0.5rem, 1.65vw, 0.66rem);
+  font-size: clamp(0.5625rem, 2vw, 0.7rem);
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -352,6 +392,8 @@ button:not(:disabled),
   font-size: 0.78rem;
 }
 .foot em { color: var(--muted); font-style: normal; }
+.foot-site { margin-top: 0.5rem; font-size: 0.72rem; }
+.foot-site a { color: var(--muted); }
 
 /* win modal */
 .win {
@@ -387,7 +429,7 @@ button:not(:disabled),
 }
 .win-panel h2 {
   font-family: var(--display);
-  font-size: 3rem;
+  font-size: clamp(2.1rem, 11vw, 3rem);
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1;
