@@ -594,7 +594,7 @@ a { color: inherit; }
 .footer-domain {
   font-family: var(--mono);
   font-size: 0.75rem;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: 0.04em;
 }
 .footer-legal {
