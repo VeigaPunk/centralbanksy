@@ -303,7 +303,7 @@ a { color: inherit; }
 }
 .hero-stats dt {
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--faint);
@@ -400,7 +400,7 @@ a { color: inherit; }
 .work-body { padding: 1.15rem 1.2rem 1.3rem; }
 .work-meta {
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--faint);
@@ -461,7 +461,7 @@ a { color: inherit; }
 }
 .aside-label {
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--faint);
@@ -499,7 +499,7 @@ a { color: inherit; }
 }
 .board-label {
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--faint);
@@ -518,7 +518,7 @@ a { color: inherit; }
   margin-top: auto;
   padding-top: 0.85rem;
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   color: var(--muted);
 }
 .board-actions {
@@ -530,7 +530,7 @@ a { color: inherit; }
 }
 .board-disclaimer {
   font-family: var(--mono);
-  font-size: 0.65rem;
+  font-size: 0.68rem;
   color: var(--faint);
   max-width: 28rem;
   line-height: 1.5;

@@ -407,7 +407,7 @@ button:not(:disabled),
   text-align: center;
   max-width: 30rem;
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   letter-spacing: 0.03em;
   color: var(--faint);
   line-height: 1.65;
@@ -494,6 +494,9 @@ button:not(:disabled),
 @media (max-width: 420px) {
   .page { padding-inline: 0.75rem; }
   .cell { padding: 0.28rem; border-radius: 8px; }
+  /* BEDROOM is one word and cannot wrap: give it the whole square. */
+  .cell.is-free { padding: 0; }
+  .cell.is-free .cell-label { font-size: 0.66rem; letter-spacing: 0; }
   .grid { gap: 0.28rem; }
   .card { padding: 0.65rem 0.55rem 0.55rem; }
   .sub { letter-spacing: 0.2em; text-indent: 0.2em; }
