@@ -56,6 +56,23 @@
     "The whole thing is about loneliness, actually",
   ];
 
+  // Where words too long for a phone-width square may split. Prompts are stored and announced unsplit.
+  var SPLITS = {};
+  (
+    "ac-tually aes-thetic any-time ar-ro-gance Be-trayal busi-ness Char-acter char-acter Child-hood " +
+    "con-fi-dent con-spira-tor evi-dence Flash-back Friend-ship in-coming In-spired inter-est lone-liness " +
+    "men-tioned mono-logue op-tional pres-sure Shirt-less should-n’t side-ways some-thing talk-ing " +
+    "un-locked Ware-house"
+  ).split(" ").forEach(function (word) {
+    SPLITS[word.replace(/-/g, "")] = word.replace(/-/g, "\u00AD");
+  });
+
+  function softHyphenate(text) {
+    return text.replace(/[A-Za-z’]+/g, function (word) {
+      return SPLITS[word] || word;
+    });
+  }
+
   var gridEl = document.getElementById("grid");
   var statEl = document.getElementById("stat");
   var winEl = document.getElementById("win");
@@ -107,12 +124,22 @@
     } catch (e) {}
   }
 
+  function isCard(phrases) {
+    return (
+      Array.isArray(phrases) &&
+      phrases.length === 25 &&
+      phrases.every(function (p, i) {
+        return i === 12 || (typeof p === "string" && p.trim() !== "");
+      })
+    );
+  }
+
   function load() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return false;
       var data = JSON.parse(raw);
-      if (!data || !Array.isArray(data.phrases) || data.phrases.length !== 25) return false;
+      if (!data || !isCard(data.phrases)) return false;
       state.phrases = data.phrases;
       state.marked = Array.isArray(data.marked) ? data.marked.slice(0, 25) : Array(25).fill(false);
       while (state.marked.length < 25) state.marked.push(false);
@@ -205,7 +232,7 @@
 
         var label = document.createElement("span");
         label.className = "cell-label";
-        label.textContent = isFree ? "BEDROOM" : state.phrases[idx];
+        label.textContent = isFree ? "BEDROOM" : softHyphenate(state.phrases[idx]);
         btn.appendChild(label);
 
         if (!isFree) {

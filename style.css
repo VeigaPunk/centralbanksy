@@ -1,9 +1,9 @@
 /* CentralBanksy — concrete, stencil, monetary satire */
 
-/* Latin subsets carry every page. The full Nerd Font files load only if a page uses a glyph outside them. */
+/* Self-hosted latin subsets. The hash in each name is the start of the file's SHA-256: rename on change. */
 @font-face {
   font-family: "JetBrainsMonoNL NFM";
-  src: url("assets/fonts/jbmono-nl-latin-400.woff2") format("woff2");
+  src: url("assets/fonts/jbmono-nl-latin-400.14314966.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -11,43 +11,35 @@
 }
 @font-face {
   font-family: "JetBrainsMonoNL NFM";
-  src: url("assets/fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2") format("woff2");
+  src: url("assets/fonts/jbmono-nl-latin-500.8573f173.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-017F, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2630;
+}
+@font-face {
+  font-family: "JetBrainsMonoNL NFM";
+  src: url("assets/fonts/jbmono-nl-latin-700.df50621b.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-017F, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2630;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/inter-latin-400.8dcb5543.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0180-200F, U+2028-202F, U+203B-20AB, U+20AD-2121, U+2123-218F, U+219A-262F, U+2631-FFFF;
+  unicode-range: U+0000-00FF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2193;
 }
 @font-face {
-  font-family: "JetBrainsMonoNL NFM";
-  src: url("assets/fonts/jbmono-nl-latin-500.woff2") format("woff2");
-  font-weight: 500;
+  font-family: "Space Grotesk";
+  src: url("assets/fonts/space-grotesk-latin-500-700.d5853f6f.woff2") format("woff2");
+  font-weight: 500 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-017F, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2630;
-}
-@font-face {
-  font-family: "JetBrainsMonoNL NFM";
-  src: url("assets/fonts/JetBrainsMonoNLNerdFontMono-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0180-200F, U+2028-202F, U+203B-20AB, U+20AD-2121, U+2123-218F, U+219A-262F, U+2631-FFFF;
-}
-@font-face {
-  font-family: "JetBrainsMonoNL NFM";
-  src: url("assets/fonts/jbmono-nl-latin-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-017F, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2630;
-}
-@font-face {
-  font-family: "JetBrainsMonoNL NFM";
-  src: url("assets/fonts/JetBrainsMonoNLNerdFontMono-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0180-200F, U+2028-202F, U+203B-20AB, U+20AD-2121, U+2123-218F, U+219A-262F, U+2631-FFFF;
+  unicode-range: U+0000-00FF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2193;
 }
 
 :root {
@@ -152,6 +144,7 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   gap: 0.55rem;
+  min-height: 24px;
   text-decoration: none;
 }
 .nav-mark {
@@ -173,8 +166,9 @@ a { color: inherit; }
   margin-left: auto;
 }
 .nav-links a {
+  padding: 0.2rem 0;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -184,7 +178,7 @@ a { color: inherit; }
 .nav-links a:hover { color: var(--fg); }
 .nav-cta {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
@@ -230,7 +224,7 @@ a { color: inherit; }
 }
 .hero-kicker {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-text);
@@ -267,7 +261,7 @@ a { color: inherit; }
   padding: 0.75rem 1.2rem;
   border-radius: 999px;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -303,7 +297,7 @@ a { color: inherit; }
 }
 .hero-stats dt {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--faint);
@@ -334,7 +328,7 @@ a { color: inherit; }
 }
 .ticker-track span {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--faint);
@@ -358,7 +352,7 @@ a { color: inherit; }
 .section-head { max-width: 40rem; margin-bottom: 2.75rem; }
 .eyebrow {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent-text);
@@ -400,7 +394,7 @@ a { color: inherit; }
 .work-body { padding: 1.15rem 1.2rem 1.3rem; }
 .work-meta {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--faint);
@@ -461,7 +455,7 @@ a { color: inherit; }
 }
 .aside-label {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--faint);
@@ -478,7 +472,7 @@ a { color: inherit; }
 .aside-meta {
   margin-top: 1rem;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--faint);
 }
 
@@ -499,7 +493,7 @@ a { color: inherit; }
 }
 .board-label {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--faint);
@@ -518,7 +512,7 @@ a { color: inherit; }
   margin-top: auto;
   padding-top: 0.85rem;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .board-actions {
@@ -530,7 +524,7 @@ a { color: inherit; }
 }
 .board-disclaimer {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--faint);
   max-width: 28rem;
   line-height: 1.5;
@@ -560,7 +554,7 @@ a { color: inherit; }
 .press-attr {
   margin-top: 0.65rem;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--faint);
 }
 
@@ -677,6 +671,7 @@ a { color: inherit; }
   .section { padding: 4.5rem 1.1rem; }
   .hero-stats { grid-template-columns: 1fr; gap: 0.85rem; }
   .board { grid-template-columns: 1fr; }
+  .stencil-svg text { font-size: 14px; } /* the art scales below 1:1 here: keep its captions at 12px or more */
   .nav { padding-inline: 1rem; }
   .nav-cta { display: none; }
 }

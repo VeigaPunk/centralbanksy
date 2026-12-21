@@ -1,9 +1,9 @@
 /* SHINY_FLAKES Bingo — neon / terminal watch-party card */
 
-/* Latin subsets carry every page. The full Nerd Font files load only if a page uses a glyph outside them. */
+/* Self-hosted latin subsets. The hash in each name is the start of the file's SHA-256: rename on change. */
 @font-face {
   font-family: "JetBrainsMonoNL NFM";
-  src: url("../assets/fonts/jbmono-nl-latin-400.woff2") format("woff2");
+  src: url("../assets/fonts/jbmono-nl-latin-400.14314966.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -11,43 +11,35 @@
 }
 @font-face {
   font-family: "JetBrainsMonoNL NFM";
-  src: url("../assets/fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2") format("woff2");
+  src: url("../assets/fonts/jbmono-nl-latin-500.8573f173.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-017F, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2630;
+}
+@font-face {
+  font-family: "JetBrainsMonoNL NFM";
+  src: url("../assets/fonts/jbmono-nl-latin-700.df50621b.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-017F, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2630;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin-400.8dcb5543.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0180-200F, U+2028-202F, U+203B-20AB, U+20AD-2121, U+2123-218F, U+219A-262F, U+2631-FFFF;
+  unicode-range: U+0000-00FF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2193;
 }
 @font-face {
-  font-family: "JetBrainsMonoNL NFM";
-  src: url("../assets/fonts/jbmono-nl-latin-500.woff2") format("woff2");
-  font-weight: 500;
+  font-family: "Space Grotesk";
+  src: url("../assets/fonts/space-grotesk-latin-500-700.d5853f6f.woff2") format("woff2");
+  font-weight: 500 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-017F, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2630;
-}
-@font-face {
-  font-family: "JetBrainsMonoNL NFM";
-  src: url("../assets/fonts/JetBrainsMonoNLNerdFontMono-Medium.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0180-200F, U+2028-202F, U+203B-20AB, U+20AD-2121, U+2123-218F, U+219A-262F, U+2631-FFFF;
-}
-@font-face {
-  font-family: "JetBrainsMonoNL NFM";
-  src: url("../assets/fonts/jbmono-nl-latin-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-017F, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2630;
-}
-@font-face {
-  font-family: "JetBrainsMonoNL NFM";
-  src: url("../assets/fonts/JetBrainsMonoNLNerdFontMono-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0180-200F, U+2028-202F, U+203B-20AB, U+20AD-2121, U+2123-218F, U+219A-262F, U+2631-FFFF;
+  unicode-range: U+0000-00FF, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2193;
 }
 
 :root {
@@ -137,9 +129,13 @@ button:not(:disabled),
   border-bottom: 1px solid var(--line);
 }
 .site-bar a { text-decoration: none; }
-.site-bar-brand {
+.site-bar-brand,
+.site-bar-back {
   display: inline-flex;
   align-items: center;
+  min-height: 24px;
+}
+.site-bar-brand {
   gap: 0.5rem;
 }
 .site-bar-mark {
@@ -158,7 +154,7 @@ button:not(:disabled),
 }
 .site-bar-back {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
@@ -170,7 +166,7 @@ button:not(:disabled),
 
 .kicker {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--neon-2);
@@ -228,7 +224,7 @@ button:not(:disabled),
   background: linear-gradient(180deg, #8f74ff, var(--neon));
   color: #0b0818;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -254,7 +250,7 @@ button:not(:disabled),
 
 .stat {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   color: var(--faint);
   padding: 0.35rem 0.2rem;
@@ -305,14 +301,18 @@ button:not(:disabled),
 .grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  place-items: stretch;
   gap: 0.35rem;
   position: relative;
   z-index: 1;
 }
 
+/* Hold the board's place until main.js fills it, so the text below does not jump. */
+.grid:empty { aspect-ratio: 1; }
+
+/* Square until a prompt needs more room, then the whole row grows with it. */
 .cell {
   aspect-ratio: 1;
-  min-height: 0;
   border: 1px solid rgba(236, 232, 255, 0.1);
   background: var(--cell);
   border-radius: 10px;
@@ -322,13 +322,13 @@ button:not(:disabled),
   justify-content: center;
   text-align: center;
   font-family: var(--mono);
-  font-size: clamp(0.5625rem, 2vw, 0.7rem);
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.01em;
   color: var(--text);
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   transition: background 140ms ease, border-color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -360,10 +360,8 @@ button:not(:disabled),
   position: relative;
   z-index: 1;
   max-width: 100%;
-  display: -webkit-box;
-  -webkit-line-clamp: 5;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  hyphens: none;
+  overflow-wrap: break-word;
 }
 
 .cell.is-marked {
@@ -373,7 +371,10 @@ button:not(:disabled),
 .cell.is-marked::after {
   content: "";
   position: absolute;
-  inset: 14%;
+  inset: 0;
+  width: 72%;
+  aspect-ratio: 1;
+  margin: auto;
   border-radius: 50%;
   border: 2px solid var(--neon);
   box-shadow:
@@ -407,7 +408,7 @@ button:not(:disabled),
   text-align: center;
   max-width: 30rem;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
   color: var(--faint);
   line-height: 1.65;
@@ -420,7 +421,7 @@ button:not(:disabled),
   font-size: 0.78rem;
 }
 .foot em { color: var(--muted); font-style: normal; }
-.foot-site { margin-top: 0.5rem; font-size: 0.72rem; }
+.foot-site { margin-top: 0.5rem; font-size: 0.75rem; }
 .foot-site a { color: var(--muted); }
 
 /* win modal */
@@ -450,7 +451,7 @@ button:not(:disabled),
 }
 .win-kicker {
   font-family: var(--mono);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--neon-2);
@@ -491,14 +492,24 @@ button:not(:disabled),
   to { opacity: 1; transform: none; }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 560px) {
+  /* Narrow squares: let long words split at the soft hyphens main.js adds. */
+  .cell-label { hyphens: manual; }
+}
+@media (max-width: 520px) {
   .page { padding-inline: 0.75rem; }
-  .cell { padding: 0.28rem; border-radius: 8px; }
+  .cell { padding: 0.2rem; border-radius: 8px; line-height: 1.2; }
   /* BEDROOM is one word and cannot wrap: give it the whole square. */
   .cell.is-free { padding: 0; }
-  .cell.is-free .cell-label { font-size: 0.66rem; letter-spacing: 0; }
-  .grid { gap: 0.28rem; }
+  .grid, .card-head { gap: 0.28rem; }
   .card { padding: 0.65rem 0.55rem 0.55rem; }
+}
+@media (max-width: 420px) {
+  .page { padding-inline: 0.35rem; }
+  .cell { padding: 0.2rem 0.1rem; }
+  .cell.is-free .cell-label { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0; }
+  .grid, .card-head { gap: 0.2rem; }
+  .card { padding: 0.5rem 0.35rem 0.4rem; }
   .sub { letter-spacing: 0.2em; text-indent: 0.2em; }
 }
 
