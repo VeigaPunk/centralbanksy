@@ -178,6 +178,8 @@
   }
 
   function render() {
+    // The board is rebuilt on every change, so keep keyboard focus on its square.
+    var focused = Array.prototype.indexOf.call(gridEl.children, document.activeElement);
     gridEl.innerHTML = "";
     var winSet = {};
     if (state.winLine) {
@@ -190,17 +192,13 @@
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "cell";
-        btn.setAttribute("role", "gridcell");
         btn.setAttribute("aria-pressed", state.marked[idx] ? "true" : "false");
         if (isFree) {
           btn.classList.add("is-free", "is-marked");
           btn.disabled = true;
           btn.setAttribute("aria-label", "Free space — childhood bedroom");
         } else {
-          btn.setAttribute(
-            "aria-label",
-            (state.marked[idx] ? "Marked: " : "Unmarked: ") + state.phrases[idx]
-          );
+          btn.setAttribute("aria-label", state.phrases[idx]);
         }
         if (state.marked[idx]) btn.classList.add("is-marked");
         if (winSet[idx]) btn.classList.add("is-win-line");
@@ -218,6 +216,7 @@
         gridEl.appendChild(btn);
       })(i);
     }
+    if (focused > -1) gridEl.children[focused].focus();
     updateStat();
   }
 
@@ -234,13 +233,18 @@
     else if (!nowWin) hideWin();
   }
 
+  var returnFocus = -1;
+
   function showWin() {
+    returnFocus = Array.prototype.indexOf.call(gridEl.children, document.activeElement);
     winEl.hidden = false;
     btnKeep.focus();
   }
 
   function hideWin() {
+    if (winEl.hidden) return;
     winEl.hidden = true;
+    if (returnFocus > -1) gridEl.children[returnFocus].focus();
   }
 
   function newCard() {
@@ -273,7 +277,13 @@
     if (e.target === winEl) hideWin();
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !winEl.hidden) hideWin();
+    if (winEl.hidden) return;
+    if (e.key === "Escape") hideWin();
+    else if (e.key === "Tab") {
+      // Keep Tab inside the dialog: it has exactly two controls.
+      e.preventDefault();
+      (document.activeElement === btnKeep ? btnAgain : btnKeep).focus();
+    }
   });
 
   if (!load()) newCard();
