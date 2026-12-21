@@ -1,11 +1,29 @@
 /* SHINY_FLAKES Bingo — neon / terminal watch-party card */
 
+/* Latin subsets carry every page. The full Nerd Font files load only if a page uses a glyph outside them. */
+@font-face {
+  font-family: "JetBrainsMonoNL NFM";
+  src: url("../assets/fonts/jbmono-nl-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-017F, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2630;
+}
 @font-face {
   font-family: "JetBrainsMonoNL NFM";
   src: url("../assets/fonts/JetBrainsMonoNLNerdFontMono-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0180-200F, U+2028-202F, U+203B-20AB, U+20AD-2121, U+2123-218F, U+219A-262F, U+2631-FFFF;
+}
+@font-face {
+  font-family: "JetBrainsMonoNL NFM";
+  src: url("../assets/fonts/jbmono-nl-latin-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-017F, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2630;
 }
 @font-face {
   font-family: "JetBrainsMonoNL NFM";
@@ -13,6 +31,15 @@
   font-weight: 500;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0180-200F, U+2028-202F, U+203B-20AB, U+20AD-2121, U+2123-218F, U+219A-262F, U+2631-FFFF;
+}
+@font-face {
+  font-family: "JetBrainsMonoNL NFM";
+  src: url("../assets/fonts/jbmono-nl-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-017F, U+2010-2027, U+2030-203A, U+20AC, U+2122, U+2190-2199, U+2630;
 }
 @font-face {
   font-family: "JetBrainsMonoNL NFM";
@@ -20,6 +47,7 @@
   font-weight: 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0180-200F, U+2028-202F, U+203B-20AB, U+20AD-2121, U+2123-218F, U+219A-262F, U+2631-FFFF;
 }
 
 :root {
