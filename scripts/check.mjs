@@ -197,7 +197,15 @@ try {
   };
   const resize = async (width) => {
     await send("Emulation.setDeviceMetricsOverride", { width, height: 800, deviceScaleFactor: 1, mobile: width <= 480 });
-    await run(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(true)))));
+    // On a busy machine the first frames after a wide-to-phone switch still use the old styles. A page that
+    // really is too wide never settles, so stop waiting after 2s and let the measurement report it.
+    await run((expected) => new Promise((done) => {
+      const giveUp = performance.now() + 2000;
+      const settle = () => (innerWidth === expected || performance.now() > giveUp
+        ? requestAnimationFrame(() => requestAnimationFrame(() => done(true)))
+        : requestAnimationFrame(settle));
+      settle();
+    }), width);
   };
   const measure = async (page) => {
     for (const width of widths) {
