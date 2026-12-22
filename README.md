@@ -17,4 +17,4 @@ The check lays out both pages and all bingo prompts from 320 to 1280 px and fail
 
 ## Fonts
 
-The pages load nothing from other sites. `assets/fonts` holds latin subsets of Inter 4.001 (400), Space Grotesk 2.000 (500–700) and JetBrains Mono NL 2.304 (400, 500, 700), each under the SIL Open Font License in the `OFL-*.txt` file beside it. Names carry the first 8 characters of the file's SHA-256 because `vercel.json` lets browsers cache them for a year: a changed file needs a new name.
+The pages load nothing from other sites. `assets/fonts` holds latin subsets of JetBrains Mono NL 2.304 (400, 500, 700), each under the SIL Open Font License in the `OFL-*.txt` file beside it. Names carry the first 8 characters of the file's SHA-256 because `vercel.json` lets browsers cache them for a year: a changed file needs a new name.
