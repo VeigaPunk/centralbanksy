@@ -16,7 +16,10 @@
       if (e.target.closest("a")) setOpen(false);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape" || !menu.classList.contains("is-open")) return;
+      // Closing hides the links, so do not leave keyboard focus on one of them.
+      if (menu.contains(document.activeElement)) toggle.focus();
+      setOpen(false);
     });
   }
 
