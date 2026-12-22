@@ -64,14 +64,16 @@
   --paper: #141222;
   --cell: #1a1730;
   --cell-mark: rgba(124, 92, 255, 0.22);
-  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
-  --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --display: var(--mono);
+  --sans: var(--mono);
   --mono: "JetBrainsMonoNL NFM", ui-monospace, monospace;
   --radius: 14px;
   --shadow: 0 0 0 1px rgba(124, 92, 255, 0.25), 0 30px 80px rgba(0, 0, 0, 0.55);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
+button, input { font-family: inherit; }
 
 html {
   -webkit-font-smoothing: antialiased;
